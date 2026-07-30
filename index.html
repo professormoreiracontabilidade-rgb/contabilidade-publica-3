@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9b0000">
+  <title>DFC — Atividades Operacionais</title>
+  <style>
+    :root{
+      --vermelho:#9b0000;
+      --vermelho-escuro:#650000;
+      --verde:#18794e;
+      --verde-claro:#eaf8f0;
+      --azul:#1d4f91;
+      --azul-claro:#edf4ff;
+      --cinza:#eef1f5;
+      --texto:#202020;
+      --sombra:0 10px 28px rgba(0,0,0,.14);
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{
+      margin:0;
+      min-height:100%;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(160deg,#f7efe8,#fff 45%,#f5e8e8);
+      color:var(--texto);
+    }
+
+    body{
+      display:flex;
+      justify-content:center;
+      padding:14px;
+    }
+
+    .app{
+      width:100%;
+      max-width:900px;
+      min-height:calc(100vh - 28px);
+      display:flex;
+      flex-direction:column;
+    }
+
+    .topo{
+      background:linear-gradient(135deg,var(--vermelho),var(--vermelho-escuro));
+      color:#fff;
+      padding:18px;
+      border-radius:22px 22px 0 0;
+      box-shadow:var(--sombra);
+    }
+
+    .marca{
+      text-transform:uppercase;
+      font-weight:700;
+      letter-spacing:.08em;
+      font-size:.82rem;
+      opacity:.9;
+    }
+
+    .titulo{
+      margin:7px 0 0;
+      font-size:clamp(1.25rem,5vw,2rem);
+      line-height:1.18;
+    }
+
+    .progresso-wrap{
+      background:#fff;
+      padding:12px 16px;
+      box-shadow:0 5px 16px rgba(0,0,0,.08);
+    }
+
+    .progresso-info{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:8px;
+      font-weight:700;
+      font-size:.87rem;
+    }
+
+    .barra{
+      height:9px;
+      background:#dedede;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .barra div{
+      height:100%;
+      width:0;
+      background:linear-gradient(90deg,#b70000,#ff5d5d);
+      transition:width .3s ease;
+    }
+
+    .conteudo{
+      flex:1;
+      background:rgba(255,255,255,.97);
+      padding:18px;
+      box-shadow:var(--sombra);
+      overflow:auto;
+    }
+
+    .tela{
+      display:none;
+      animation:entrada .25s ease;
+    }
+
+    .tela.ativa{display:block}
+
+    @keyframes entrada{
+      from{opacity:0;transform:translateY(8px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid #e9e9e9;
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 5px 15px rgba(0,0,0,.06);
+      margin-bottom:14px;
+    }
+
+    h2{
+      margin:0 0 14px;
+      color:var(--vermelho);
+      font-size:1.26rem;
+      line-height:1.3;
+    }
+
+    h3{
+      margin:18px 0 8px;
+      color:#5f0000;
+      font-size:1.05rem;
+    }
+
+    p{
+      margin:10px 0;
+      line-height:1.63;
+      font-size:1rem;
+    }
+
+    ul{
+      padding-left:22px;
+      line-height:1.63;
+    }
+
+    li{margin:7px 0}
+
+    .questao{
+      white-space:pre-line;
+      font-size:1.02rem;
+      line-height:1.6;
+    }
+
+    .alternativas{
+      display:grid;
+      gap:9px;
+      margin-top:14px;
+    }
+
+    .alternativa{
+      padding:12px;
+      border:2px solid #e5e5e5;
+      border-radius:13px;
+      background:#fafafa;
+      font-weight:700;
+      line-height:1.42;
+    }
+
+    .destaque{
+      margin:14px 0;
+      padding:14px;
+      border-radius:12px;
+      background:#fff1f1;
+      border-left:6px solid var(--vermelho);
+      line-height:1.56;
+    }
+
+    .correta{
+      background:var(--verde-claro);
+      border-left-color:var(--verde);
+    }
+
+    .azul{
+      background:var(--azul-claro);
+      border-left-color:var(--azul);
+    }
+
+    .gabarito{
+      text-align:center;
+      font-size:1.45rem;
+      font-weight:900;
+      color:var(--verde);
+      margin:18px 0;
+    }
+
+    .equacao{
+      text-align:center;
+      font-size:1.08rem;
+      font-weight:800;
+      background:#f6f6f6;
+      padding:13px;
+      border-radius:12px;
+      margin:12px 0;
+      line-height:1.5;
+    }
+
+    .tabela-wrap{
+      width:100%;
+      overflow-x:auto;
+      margin:14px 0;
+      border-radius:12px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:.93rem;
+      min-width:560px;
+      background:#fff;
+    }
+
+    th,td{
+      border:1px solid #d8d8d8;
+      padding:9px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      background:#f5e7e7;
+      color:#680000;
+    }
+
+    .bp{
+      min-width:760px;
+    }
+
+    .bp .grupo{
+      font-weight:800;
+      background:#f8f8f8;
+    }
+
+    .num{
+      text-align:right;
+      white-space:nowrap;
+    }
+
+    .total{
+      font-weight:900;
+      background:#fafafa;
+      border-top:2px solid #333;
+    }
+
+    .certo{color:var(--verde);font-weight:800}
+    .erro{color:#8c0000;font-weight:800}
+
+    .rodape-nav{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:10px;
+      background:#fff;
+      padding:13px;
+      border-radius:0 0 22px 22px;
+      box-shadow:var(--sombra);
+      position:sticky;
+      bottom:0;
+    }
+
+    button{
+      border:0;
+      border-radius:14px;
+      padding:14px 10px;
+      font-size:.96rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .voltar{background:var(--cinza);color:#222}
+    .reiniciar{background:#f3d9d9;color:#720000}
+    .avancar{background:var(--vermelho);color:#fff}
+
+    button:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    .mini{
+      font-size:.88rem;
+      color:#555;
+      text-align:center;
+    }
+
+    @media(max-width:520px){
+      body{padding:0}
+      .app{min-height:100vh}
+      .topo{border-radius:0}
+      .conteudo{padding:14px}
+      .rodape-nav{border-radius:0;grid-template-columns:1fr 1fr}
+      .reiniciar{grid-column:1/-1;grid-row:2}
+      .card{padding:15px}
+      table{font-size:.86rem}
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <div class="marca">Curso de Contabilidade Professor Moreira</div>
+      <h1 class="titulo">Fluxo de Caixa das Atividades Operacionais</h1>
+    </header>
+
+    <section class="progresso-wrap">
+      <div class="progresso-info">
+        <span id="rotuloTela">Questão</span>
+        <span id="contador">1 de 13</span>
+      </div>
+      <div class="barra"><div id="barraProgresso"></div></div>
+    </section>
+
+    <section class="conteudo">
+
+      <article class="tela ativa" data-titulo="Questão">
+        <div class="card">
+          <h2>Questão 35</h2>
+          <div class="questao">35) A Cia. Segue o Fluxo é uma sociedade limitada e apresentou os seguintes valores, na Demonstração do Resultado do Exercício e no Balanço Patrimonial:</div>
+
+          <h3>BALANÇO PATRIMONIAL (31 de dezembro)</h3>
+          <div class="tabela-wrap">
+            <table class="bp">
+              <tr>
+                <th colspan="3" style="text-align:center">ATIVO</th>
+                <th colspan="3" style="text-align:center">PASSIVO</th>
+              </tr>
+              <tr>
+                <th>Conta</th><th>2023</th><th>2022</th>
+                <th>Conta</th><th>2023</th><th>2022</th>
+              </tr>
+              <tr class="grupo">
+                <td>Ativo Circulante</td><td></td><td></td>
+                <td>Passivo Circulante</td><td></td><td></td>
+              </tr>
+              <tr><td>Caixa e equivalentes caixa</td><td class="num">200</td><td class="num">300</td><td>Fornecedores</td><td class="num">1.200</td><td class="num">600</td></tr>
+              <tr><td>Clientes a receber</td><td class="num">1.800</td><td class="num">1.200</td><td>Empréstimos a Pagar CP</td><td class="num">1.200</td><td class="num">800</td></tr>
+              <tr><td>Estoque</td><td class="num">1.400</td><td class="num">1.100</td><td>Imposto de Renda a Pagar</td><td class="num">800</td><td class="num">400</td></tr>
+              <tr><td></td><td></td><td></td><td>Dividendos a Pagar</td><td class="num">180</td><td class="num">-</td></tr>
+              <tr class="grupo">
+                <td>Ativo Não Circulante</td><td></td><td></td>
+                <td>Passivo Não Circulante</td><td></td><td></td>
+              </tr>
+              <tr><td>Valores a Receber LP</td><td class="num">200</td><td class="num">200</td><td>Empréstimos a Pagar LP</td><td class="num">200</td><td class="num">1.000</td></tr>
+              <tr><td>Investimentos</td><td class="num">1.200</td><td class="num">800</td><td></td><td></td><td></td></tr>
+              <tr><td>Imobilizado</td><td class="num">1.300</td><td class="num">1.200</td><td class="grupo">Patrimônio Líquido</td><td></td><td></td></tr>
+              <tr><td>(-) Depreciação acumulada</td><td class="num">100</td><td class="num">-</td><td>Capital</td><td class="num">2.000</td><td class="num">2.000</td></tr>
+              <tr><td>Intangível</td><td class="num">200</td><td class="num">200</td><td>Lucros Acumulados</td><td class="num">620</td><td class="num">200</td></tr>
+              <tr class="total"><td>TOTAIS</td><td class="num">6.200</td><td class="num">5.000</td><td>TOTAIS</td><td class="num">6.200</td><td class="num">5.000</td></tr>
+            </table>
+          </div>
+
+          <h3>DEMONSTRAÇÃO DO RESULTADO DO EXERCÍCIO 2023</h3>
+          <div class="tabela-wrap">
+            <table>
+              <tr><th>Conta</th><th>Valor</th></tr>
+              <tr><td>Receitas</td><td class="num">6.000</td></tr>
+              <tr><td>(-) CMV</td><td class="num">3.200</td></tr>
+              <tr><td><strong>Lucro Bruto</strong></td><td class="num"><strong>2.800</strong></td></tr>
+              <tr><td>(-) Despesas com Vendas</td><td class="num">600</td></tr>
+              <tr><td>(-) Despesas Administrativas</td><td class="num">300</td></tr>
+              <tr><td>(-) Depreciação</td><td class="num">100</td></tr>
+              <tr><td><strong>Lucro Antes do Resultado Financeiro</strong></td><td class="num"><strong>1.800</strong></td></tr>
+              <tr><td>(-) Despesas Financeiras</td><td class="num">800</td></tr>
+              <tr><td><strong>Lucro Antes dos Tributos sobre o Lucro</strong></td><td class="num"><strong>1.000</strong></td></tr>
+              <tr><td>(-) Imposto de Renda</td><td class="num">400</td></tr>
+              <tr><td><strong>Lucro Líquido</strong></td><td class="num"><strong>600</strong></td></tr>
+            </table>
+          </div>
+
+          <div class="questao">A partir dessas informações e considerando que a Cia. Segue o Fluxo destina 30% do lucro líquido para dividendos, bem como que o valor dos tributos sobre o lucro está no passivo, assinale a alternativa que contém o valor do fluxo de caixa gerado pelas Atividades Operacionais.</div>
+
+          <div class="alternativas">
+            <div class="alternativa">A ( ) $ 100, negativo.</div>
+            <div class="alternativa">B ( ) $ 400, negativo.</div>
+            <div class="alternativa">C ( ) $ 400, positivo.</div>
+            <div class="alternativa">D ( ) $ 800, positivo.</div>
+            <div class="alternativa">E ( ) $ 900, positivo.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Gabarito">
+        <div class="card">
+          <h2>Gabarito</h2>
+          <div class="gabarito">Alternativa D — $ 800, positivo</div>
+          <p>O fluxo de caixa das atividades operacionais é calculado pelo método indireto, partindo do lucro líquido e ajustando as despesas sem efeito caixa e as variações das contas operacionais.</p>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Ponto de partida">
+        <div class="card">
+          <h2>1. Ponto de partida: lucro líquido</h2>
+          <p>No método indireto, começamos pelo lucro líquido apurado na DRE.</p>
+          <div class="equacao">Lucro Líquido = $ 600</div>
+          <p>Esse valor ainda não representa o fluxo de caixa operacional, porque o lucro é apurado pelo regime de competência.</p>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Depreciação">
+        <div class="card">
+          <h2>2. Ajuste da depreciação</h2>
+          <p>A DRE apresenta despesa de depreciação de $ 100.</p>
+          <p>A depreciação reduz o lucro contábil, mas não provoca saída de caixa.</p>
+          <div class="equacao">600 + 100 = 700</div>
+          <div class="destaque correta">
+            A depreciação deve ser adicionada de volta.
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Clientes">
+        <div class="card">
+          <h2>3. Variação de clientes a receber</h2>
+          <div class="tabela-wrap">
+            <table>
+              <tr><th>Clientes a receber</th><th>Valor</th></tr>
+              <tr><td>2022</td><td class="num">$ 1.200</td></tr>
+              <tr><td>2023</td><td class="num">$ 1.800</td></tr>
+              <tr><td><strong>Aumento</strong></td><td class="num"><strong>$ 600</strong></td></tr>
+            </table>
+          </div>
+          <p>O aumento indica que parte das vendas reconhecidas como receita ainda não foi recebida.</p>
+          <div class="equacao">700 - 600 = 100</div>
+          <div class="destaque">
+            Aumento de ativo operacional reduz o fluxo de caixa.
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Estoques">
+        <div class="card">
+          <h2>4. Variação dos estoques</h2>
+          <div class="tabela-wrap">
+            <table>
+              <tr><th>Estoques</th><th>Valor</th></tr>
+              <tr><td>2022</td><td class="num">$ 1.100</td></tr>
+              <tr><td>2023</td><td class="num">$ 1.400</td></tr>
+              <tr><td><strong>Aumento</strong></td><td class="num"><strong>$ 300</strong></td></tr>
+            </table>
+          </div>
+          <p>O aumento do estoque representa aplicação de recursos na aquisição de mercadorias.</p>
+          <div class="equacao">100 - 300 = -200</div>
+          <div class="destaque">
+            Aumento de estoque consome caixa.
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Fornecedores">
+        <div class="card">
+          <h2>5. Variação de fornecedores</h2>
+          <div class="tabela-wrap">
+            <table>
+              <tr><th>Fornecedores</th><th>Valor</th></tr>
+              <tr><td>2022</td><td class="num">$ 600</td></tr>
+              <tr><td>2023</td><td class="num">$ 1.200</td></tr>
+              <tr><td><strong>Aumento</strong></td><td class="num"><strong>$ 600</strong></td></tr>
+            </table>
+          </div>
+          <p>O aumento mostra que parte das compras ainda não foi paga.</p>
+          <div class="equacao">-200 + 600 = 400</div>
+          <div class="destaque correta">
+            Aumento de passivo operacional aumenta o fluxo de caixa.
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Imposto de renda">
+        <div class="card">
+          <h2>6. Variação do imposto de renda a pagar</h2>
+          <div class="tabela-wrap">
+            <table>
+              <tr><th>Imposto de Renda a Pagar</th><th>Valor</th></tr>
+              <tr><td>2022</td><td class="num">$ 400</td></tr>
+              <tr><td>2023</td><td class="num">$ 800</td></tr>
+              <tr><td><strong>Aumento</strong></td><td class="num"><strong>$ 400</strong></td></tr>
+            </table>
+          </div>
+          <p>A despesa de imposto foi reconhecida na DRE, mas permaneceu registrada no passivo.</p>
+          <div class="equacao">400 + 400 = 800</div>
+          <div class="destaque correta">
+            Fluxo de caixa operacional = $ 800 positivo.
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Memória de cálculo">
+        <div class="card">
+          <h2>7. Memória de cálculo completa</h2>
+          <div class="tabela-wrap">
+            <table>
+              <tr><th>Ajuste</th><th>Efeito</th></tr>
+              <tr><td>Lucro líquido</td><td class="num">+ 600</td></tr>
+              <tr><td>Depreciação</td><td class="num">+ 100</td></tr>
+              <tr><td>Aumento de clientes</td><td class="num">- 600</td></tr>
+              <tr><td>Aumento de estoques</td><td class="num">- 300</td></tr>
+              <tr><td>Aumento de fornecedores</td><td class="num">+ 600</td></tr>
+              <tr><td>Aumento do IR a pagar</td><td class="num">+ 400</td></tr>
+              <tr class="total"><td>Fluxo operacional</td><td class="num">+ 800</td></tr>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Empréstimos e dividendos">
+        <div class="card">
+          <h2>8. Por que empréstimos e dividendos não entram?</h2>
+          <h3>Empréstimos</h3>
+          <p>Empréstimos de curto e longo prazo pertencem às atividades de financiamento, e não às atividades operacionais.</p>
+
+          <h3>Dividendos</h3>
+          <p>A companhia destina 30% do lucro líquido para dividendos:</p>
+          <div class="equacao">600 × 30% = 180</div>
+          <p>Esse valor coincide com Dividendos a Pagar. Quando pagos, os dividendos são classificados como atividade de financiamento.</p>
+
+          <div class="destaque azul">
+            A informação dos 30% serve para confirmar a formação do saldo de Dividendos a Pagar.
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Conferência pelo método direto">
+        <div class="card">
+          <h2>9. Conferência pelo método direto</h2>
+
+          <h3>Recebimentos de clientes</h3>
+          <div class="equacao">6.000 - 600 = 5.400</div>
+
+          <h3>Compras de mercadorias</h3>
+          <div class="equacao">3.200 + 1.400 - 1.100 = 3.500</div>
+
+          <h3>Pagamentos a fornecedores</h3>
+          <div class="equacao">3.500 - 600 = 2.900</div>
+
+          <h3>Outros pagamentos operacionais</h3>
+          <p>Despesas com vendas: $ 600</p>
+          <p>Despesas administrativas: $ 300</p>
+          <p>Despesas financeiras: $ 800</p>
+          <p>Imposto de renda pago: $ 0</p>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Método direto final">
+        <div class="card">
+          <h2>10. Resultado pelo método direto</h2>
+          <div class="tabela-wrap">
+            <table>
+              <tr><th>Fluxo</th><th>Valor</th></tr>
+              <tr><td>Recebimentos de clientes</td><td class="num">+ 5.400</td></tr>
+              <tr><td>Pagamentos a fornecedores</td><td class="num">- 2.900</td></tr>
+              <tr><td>Despesas operacionais pagas</td><td class="num">- 900</td></tr>
+              <tr><td>Despesas financeiras pagas</td><td class="num">- 800</td></tr>
+              <tr><td>Imposto de renda pago</td><td class="num">0</td></tr>
+              <tr class="total"><td>Fluxo operacional</td><td class="num">+ 800</td></tr>
+            </table>
+          </div>
+          <div class="destaque correta">
+            O método direto confirma o mesmo resultado obtido pelo método indireto.
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Alternativas">
+        <div class="card">
+          <h2>11. Análise das alternativas</h2>
+          <div class="tabela-wrap">
+            <table>
+              <tr><th>Alternativa</th><th>Análise</th></tr>
+              <tr><td><strong>A</strong></td><td><span class="erro">Incorreta.</span> O valor não contempla todos os ajustes.</td></tr>
+              <tr><td><strong>B</strong></td><td><span class="erro">Incorreta.</span> O fluxo não é negativo.</td></tr>
+              <tr><td><strong>C</strong></td><td><span class="erro">Incorreta.</span> Desconsidera o aumento de $ 400 no imposto a pagar.</td></tr>
+              <tr><td><strong>D</strong></td><td><span class="certo">Correta.</span> Fluxo operacional positivo de $ 800.</td></tr>
+              <tr><td><strong>E</strong></td><td><span class="erro">Incorreta.</span> Não corresponde aos ajustes operacionais.</td></tr>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="tela" data-titulo="Resumo final">
+        <div class="card">
+          <h2>12. Resumo para memorizar</h2>
+          <div class="destaque azul">
+            <strong>Aumento de ativo operacional:</strong> diminui o fluxo de caixa.
+          </div>
+          <div class="destaque correta">
+            <strong>Aumento de passivo operacional:</strong> aumenta o fluxo de caixa.
+          </div>
+          <div class="destaque">
+            <strong>Despesa sem efeito caixa:</strong> deve ser adicionada de volta.
+          </div>
+          <p class="gabarito">Alternativa D — $ 800, positivo</p>
+          <p class="mini">Curso de Contabilidade Professor Moreira</p>
+        </div>
+      </article>
+
+    </section>
+
+    <nav class="rodape-nav">
+      <button class="voltar" id="btnVoltar">← Voltar</button>
+      <button class="reiniciar" id="btnReiniciar">↻ Reiniciar</button>
+      <button class="avancar" id="btnAvancar">Avançar →</button>
+    </nav>
+  </main>
+
+  <script>
+    const telas = Array.from(document.querySelectorAll('.tela'));
+    const btnVoltar = document.getElementById('btnVoltar');
+    const btnAvancar = document.getElementById('btnAvancar');
+    const btnReiniciar = document.getElementById('btnReiniciar');
+    const contador = document.getElementById('contador');
+    const rotuloTela = document.getElementById('rotuloTela');
+    const barraProgresso = document.getElementById('barraProgresso');
+
+    let atual = 0;
+
+    function atualizarTela(){
+      telas.forEach((tela,indice)=>{
+        tela.classList.toggle('ativa', indice === atual);
+      });
+
+      contador.textContent = `${atual + 1} de ${telas.length}`;
+      rotuloTela.textContent = telas[atual].dataset.titulo || 'Conteúdo';
+      barraProgresso.style.width = `${((atual + 1) / telas.length) * 100}%`;
+
+      btnVoltar.disabled = atual === 0;
+      btnAvancar.disabled = atual === telas.length - 1;
+      btnAvancar.textContent = atual === telas.length - 1 ? 'Concluído ✓' : 'Avançar →';
+
+      document.querySelector('.conteudo').scrollTo({top:0,behavior:'smooth'});
+    }
+
+    btnVoltar.addEventListener('click',()=>{
+      if(atual > 0){
+        atual--;
+        atualizarTela();
+      }
+    });
+
+    btnAvancar.addEventListener('click',()=>{
+      if(atual < telas.length - 1){
+        atual++;
+        atualizarTela();
+      }
+    });
+
+    btnReiniciar.addEventListener('click',()=>{
+      atual = 0;
+      atualizarTela();
+    });
+
+    document.addEventListener('keydown',(evento)=>{
+      if(evento.key === 'ArrowRight' && atual < telas.length - 1){
+        atual++;
+        atualizarTela();
+      }
+      if(evento.key === 'ArrowLeft' && atual > 0){
+        atual--;
+        atualizarTela();
+      }
+    });
+
+    atualizarTela();
+  </script>
+</body>
+</html>
